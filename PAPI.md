@@ -13,6 +13,9 @@
 **Headers**:
  - X-API-KEY - API key
 
+**Required permissions**:
+ - u
+
 **Curl Example**
 ```
 curl -X POST -H "X-API-KEY: Put Your KEY here" -F data=@txt.txt 'http://<apibase>/raw/upload?metadata=\{"filename":"txt.txt","campaign":"testing","start_time":0,"stop_time":1\}
