@@ -4,7 +4,27 @@
 
 Have a `/qq` prefix.
 
+### /qq/get
+
+Return a raw query queue entry.
+
+**Arguments**: 
+ - id - id of the query
+
+**Required Permissions**: None
+
+**Returns**: application/json
+
+```
+[{"state": "done", "sql_query": "SELECT z.name, COUNT(z.name) AS count FROM (SELECT * FROM observation_fixed l0 WHERE  (((l0.name = 'ecn.connectivity.works') or (l0.name = 'ecn.connectivity.broken') or (l0.name = 'ecn.connectivity.transient') or (l0.name = 'ecn.connectivity.offline')) and (l0.time_from >= (to_timestamp(1477958400)::TIMESTAMP WITHOUT TIME ZONE)) and (l0.time_to <= (to_timestamp(1480550399)::TIMESTAMP WITHOUT TIME ZONE)))) z\nGROUP BY z.name ORDER BY count asc  LIMIT 4096 ", "iql": {"query": {"count": [["@name"], {"simple": [{"and": [{"or": [{"eq": ["@name", "ecn.connectivity.works"]}, {"eq": ["@name", "ecn.connectivity.broken"]}, {"eq": ["@name", "ecn.connectivity.transient"]}, {"eq": ["@name", "ecn.connectivity.offline"]}]}, {"ge": ["@time_from", {"time": [1477958400]}]}, {"le": ["@time_to", {"time": [1480550399]}]}]}]}, "asc"]}}, "stop_time": 1486719157.0, "result": {"results": [{"name": "ecn.connectivity.transient", "count": 11107}, {"name": "ecn.connectivity.broken", "count": 30026}, {"name": "ecn.connectivity.offline", "count": 340549}, {"name": "ecn.connectivity.works", "count": 11532687}]}, "start_time": 1486715364.0, "id": "1d7c8d68245160a38c65d12ff435d6f2aaa00674"}]
+```
+
+**Errors**:
+ - 400 - if the error is on the client side.
+
 ### /qq/new
+
+Show new queries in the queue that are not currently running.
 
 **Arguments**: None
 
@@ -20,6 +40,8 @@ Have a `/qq` prefix.
  - 400 - if the error is on the client side
 
 ### /qq/running
+
+Show running queries.
 
 **Argumnets**: None
 
@@ -39,6 +61,8 @@ Have a `/qq` prefix.
 Have a `/raw` prefix.
 
 ### /raw/upload
+
+Upload raw data file to the observatory.
 
 **Arguments**: 
  - metadata - JSON document with metadata
