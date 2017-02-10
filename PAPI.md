@@ -1,5 +1,10 @@
 # API Methods
 
+## Permissions
+
+- u: Allows uploading files. `u` includes `r`.
+- r: Allows downloading/listing upload entries and raw data files.
+
 ## Query Queue Methods
 
 Have a `/qq` prefix.
@@ -101,3 +106,29 @@ Metadata schema:
 
 You may add additional fields. The file will be physically stored in `<RAW_UPLOAD_FOLDER>/<campaign>/<filename>`. 
 `campaign` and `filename` will go through ASCII conversion and have special characters removed to create a safe filesystem path. Please use ASCII only names of `[a-zA-Z0-9_\-]` if possible although this is not strictly required. You should check to see whether the returned hash of the file matches.
+
+### /raw/upload-entry
+
+Get a raw upload entry
+
+**Arguments**:
+ - filesystem_path - relative path
+ - file_hash - sha1 hash of the file
+
+You may specify either `filesystem_path` or `file_hash`.
+
+**Headers**:
+ - X-API-KEY: API key
+
+**Required Permissions**:
+ - r
+
+**Returns**: application/json
+
+```
+[{"start_time": 0.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "uploader": "munt", "filesystem_path": "testing/flabxt.txt", "metadata": {"start_time": 0, "stop_time": 1, "format": "txt", "campaign": "testing", "filename": "flabxt.txt"}, "time_of_invalidation": null, "stop_time": 1.0, "campaign": "testing", "time_of_upload": 1486717132.0}, {"start_time": 0.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "uploader": "munt", "filesystem_path": "/data/raw/testing/flubxt.txt", "metadata": {"start_time": 0, "stop_time": 1, "format": "txt", "campaign": "testing", "filename": "flubxt.txt"}, "time_of_invalidation": null, "stop_time": 1.0, "campaign": "testing", "time_of_upload": 1486716874.0}, {"start_time": 0.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "uploader": "munt", "filesystem_path": "/data/raw/testing/tiixt.txt", "metadata": {"start_time": 0, "stop_time": 1, "format": "txt", "campaign": "testing", "filename": "tiixt.txt"}, "time_of_invalidation": null, "stop_time": 1.0, "campaign": "testing", "time_of_upload": 1486714350.0}, {"start_time": 0.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "uploader": "munt", "filesystem_path": "/data/raw/testing/tuxt.txt", "metadata": {"start_time": 0, "stop_time": 1, "format": "txt", "campaign": "testing", "filename": "tuxt.txt"}, "time_of_invalidation": null, "stop_time": 1.0, "campaign": "testing", "time_of_upload": 1486714238.0}, {"start_time": 0.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "uploader": "munt", "filesystem_path": "/data/raw/testing/txt.txt", "metadata": {"start_time": 0, "stop_time": 1, "format": "txt", "campaign": "testing", "filename": "txt.txt"}, "time_of_invalidation": null, "stop_time": 1.0, "cammroman@clt-mob-t-6246:/tmp$ upload": 1486714023.0}]
+```
+
+**Errors**:
+ - 400 - if the error is on the client side
+
