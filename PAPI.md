@@ -5,6 +5,28 @@
 - u: Allows uploading files. `u` includes `r`.
 - r: Allows downloading/listing upload entries and raw data files.
 
+## Key Managament Methods
+
+### /revoke-key
+
+Revoke your key by removing all permissions. 
+
+**Arguments**: None
+
+**Required Permissions**: None
+
+**Headers**:
+ - X-API-KEY: API key
+
+**Returns**: application/json
+
+```
+{"msg":"ok"}
+```
+
+**Errors**: 
+ - 400 - if the error is on the client side
+
 ## Query Queue Methods
 
 Have a `/qq` prefix.
