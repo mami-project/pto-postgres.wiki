@@ -92,14 +92,14 @@ Upload raw data file to the observatory.
 
 **Curl Example**
 ```
-curl -X POST -H "X-API-KEY: Put Your KEY here" -F data=@txt.txt 'http://<apibase>/raw/upload?metadata=\{"filename":"txt.txt","campaign":"testing","format":"txt","start_time":0,"stop_time":1\}
+curl -X POST -H "X-API-KEY: Put Your KEY here" -F data=@txt.txt 'http://<apibase>/raw/upload?metadata=\{"filename":"txt.txt","campaign":"testing","filetype":"txt","start_time":0,"stop_time":1\}
 ```
 
 Metadata schema:
 ```
 {"filename" : <string>,
  "campaign" : <string>,
- "format" : <string>,
+ "filetype" : <string>,
  "start_time": <integer> (unix timestamp, seconds),
  "stop_time": <integer> (unix timestamp, seconds)}
 ```
