@@ -1,6 +1,42 @@
-# PAPI
+# API Methods
 
-## API Methods
+## Query Queue Methods
+
+Have a `/qq` prefix.
+
+### /qq/new
+
+**Arguments**: None
+
+**Required Permissions**: None
+
+**Returns**: application/json
+
+```
+[{"iql": {"query": {"count": [["@name"], {"simple": [{"and": [{"or": [{"eq": ["@name", "ecn.connectivity.works"]}, {"eq": ["@name", "ecn.connectivity.broken"]}, {"eq": ["@name", "ecn.connectivity.transient"]}, {"eq": ["@name", "ecn.connectivity.offline"]}]}, {"ge": ["@time_from", {"time": [1477958400]}]}, {"le": ["@time_to", {"time": [1480550399]}]}]}]}, "asc"]}}, "start_time": null, "id": "1d7c8d68245160a38c65d12ff435d6f2aaa00674", "duration": null}]
+```
+
+**Errors**:
+ - 400 - if the error is on the client side
+
+### /qq/running
+
+**Argumnets**: None
+
+**Required Permissions**: None
+
+**Returns**: application/json
+
+```
+[{"iql": {"query": {"count": [["@name"], {"simple": [{"and": [{"or": [{"eq": ["@name", "ecn.connectivity.works"]}, {"eq": ["@name", "ecn.connectivity.broken"]}, {"eq": ["@name", "ecn.connectivity.transient"]}, {"eq": ["@name", "ecn.connectivity.offline"]}]}, {"ge": ["@time_from", {"time": [1477958400]}]}, {"le": ["@time_to", {"time": [1480550399]}]}]}]}, "asc"]}}, "start_time": 1486715364.0, "id": "1d7c8d68245160a38c65d12ff435d6f2aaa00674", "duration": 3657.728924}]
+```
+
+**Errors**:
+ - 400 - if the error is on the client side
+
+## Raw Data Methods
+
+Have a `/raw` prefix.
 
 ### /raw/upload
 
