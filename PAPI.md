@@ -87,6 +87,22 @@ Show running queries.
 
 Have a `/raw` prefix.
 
+### /raw/download
+
+Download raw data file from the observatory.
+
+**Arguments**:
+ - filesystem_path : Path of the file
+
+**Headers**:
+ - X-API-KEY: API key
+
+**Response**: application/octet-stream
+
+**Errors**:
+ - 400 - if the error is on the client side
+ - 404 - if upload not found
+
 ### /raw/upload
 
 Upload raw data file to the observatory.
