@@ -122,7 +122,7 @@ Upload raw data file to the observatory.
 **Returns**: application/json
 
 ```
-{"file_hash" : <string> hash of the received file}
+{"file_hash" : <string> hash of the received file, "filesystem_path" : <string> where the file was saved to}
 ```
 
 **Errors**:
@@ -130,20 +130,20 @@ Upload raw data file to the observatory.
 
 **Curl Example**
 ```
-curl -X POST -H "X-API-KEY: Put Your KEY here" -F data=@txt.txt 'http://<apibase>/raw/upload?metadata=\{"filename":"txt.txt","campaign":"testing","filetype":"txt","start_time":0,"stop_time":1\}
+curl -X POST -H "X-API-KEY: Put Your KEY here" -F data=@txt.txt '<apibase>/raw/upload?metadata=\{"filename":"txt.txt","campaign":"testing","filetype":"txt","start_time":0,"stop_time":1\}
 ```
 
 Metadata schema:
 ```
-{"filename" : <string>,
- "campaign" : <string>,
- "filetype" : <string>,
- "start_time": <integer> (unix timestamp, seconds),
- "stop_time": <integer> (unix timestamp, seconds)}
+{"filename" : <string> Name of the file,
+ "campaign" : <string> Name of the measurement campaign,
+ "filetype" : <string> Filetype (e.g. fjson-bz2),
+ "start_time": <integer> (unix timestamp, seconds) time of start of measurements in this file,
+ "stop_time": <integer> (unix timestamp, seconds) time of end of measurements in this file}
 ```
 
 You may add additional fields. The file will be physically stored in `<RAW_UPLOAD_FOLDER>/<campaign>/<filename>`. 
-`campaign` and `filename` will go through ASCII conversion and have special characters removed to create a safe filesystem path. Please use ASCII only names of `[a-zA-Z0-9_\-]` if possible although this is not strictly required. You should check to see whether the returned hash of the file matches.
+`campaign` and `filename` will go through ASCII conversion and have special characters removed to create a safe filesystem path. Please use ASCII only names of `[a-zA-Z0-9_\-]` if possible although this is not strictly required. You should check to see whether the returned hash of the file matches. `start_time` and `stop_time` indicate the measurement time window.
 
 ### /raw/upload-entry
 
