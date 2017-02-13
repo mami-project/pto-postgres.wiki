@@ -145,6 +145,28 @@ Metadata schema:
 You may add additional fields. The file will be physically stored in `<RAW_UPLOAD_FOLDER>/<campaign>/<filename>`. 
 `campaign` and `filename` will go through ASCII conversion and have special characters removed to create a safe filesystem path. Please use ASCII only names of `[a-zA-Z0-9_\-]` if possible although this is not strictly required. You should check to see whether the returned hash of the file matches. `start_time` and `stop_time` indicate the measurement time window.
 
+### /raw/upload-entries
+
+Get all raw upload entries for a campaign.
+
+**Arguments**:
+ - campaign - campaign
+
+**Headers**:
+ - X-API-KEY: API key
+
+**Required Permissions**:
+ - r
+
+**Returns**: application/json
+
+```
+[{"uploader": "munt", "campaign": "testing", "start_time": 0.0, "stop_time": 1.0, "filesystem_path": "testing/flibxt.txt", "time_of_upload": 1486729383.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "metadata": {"stop_time": 1, "start_time": 0, "campaign": "testing", "filename": "flibxt.txt", "filetype": "txt"}, "time_of_invalidation": null}, {"uploader": "munt", "campaign": "testing", "start_time": 0.0, "stop_time": 1.0, "filesystem_path": "testing/test.txt", "time_of_upload": 1486883449.0, "file_hash": "e132114ad167933516172b7200b1250834d751a5", "metadata": {"stop_time": 1, "start_time": 0, "campaign": "testing", "filename": "test.txt", "filetype": "txt"}, "time_of_invalidation": null}, {"uploader": "munt", "campaign": "testing", "start_time": 0.0, "stop_time": 1.0, "filesystem_path": "testing/blubberlutsch.txt", "time_of_upload": 1486729701.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "metadata": {"stop_time": 1, "start_time": 0, "campaign": "testing", "filename": "blubberlutsch.txt", "filetype": "txt"}, "time_of_invalidation": null}, {"uploader": "munt", "campaign": "testing", "start_time": 0.0, "stop_time": 1.0, "filesystem_path": "testing/flabxt.txt", "time_of_upload": 1486717132.0, "file_hash": "55ca6286e3e4f4fba5d0448333fa99fc5a404a73", "metadata": {"start_time": 0, "filetype": "txt", "stop_time": 1, "format": "", "campaign": "testing", "filename": "flabxt.txt"}, "time_of_invalidation": null}]
+```
+
+**Errors**:
+ - 400 - if the error is on the client side.
+
 ### /raw/upload-entry
 
 Get a raw upload entry
