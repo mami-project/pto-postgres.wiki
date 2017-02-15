@@ -5,6 +5,22 @@
 - u: Allows uploading files. `u` includes `r`.
 - r: Allows downloading/listing upload entries and raw data files.
 
+## General methods
+
+### /upload-stats
+
+**Arguments**: None
+
+**Required Permissions**: None
+
+**Returns**: application/json
+
+```
+{"ecn-june16": {"file_size": 528.31103515625, "count": 2}, "mustgofaster-tfo": {"file_size": 133.6996612548828, "count": 4}, "ecn-june": {"file_size": null, "count": 3}, "ecn-july": {"file_size": null, "count": 6}, "testing": {"file_size": 8.58306884765625e-06, "count": 4}, "copycat-april": {"file_size": 3805.223413467407, "count": 1}, "tracebox-16": {"file_size": 1403702.4273290634, "count": 1740}, "modern-times": {"file_size": 640.6513414382935, "count": 690}, "ecn-august": {"file_size": null, "count": 6}, "more-is-better": {"file_size": 11773.899026870728, "count": 175}}
+```
+
+*Errors**: None
+
 ## Key Managament Methods
 
 ### /revoke-key
