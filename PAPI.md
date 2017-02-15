@@ -21,6 +21,8 @@
 
 **Errors**: None
 
+**Caching**: Results will be cached server-side. Don't expect data to be newer than 15 minutes. 
+
 ## Key Managament Methods
 
 ### /revoke-key
